@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi Tiết Khách Sạn</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      background-color: #333333;
+      color: aliceblue;
+    }
+    main {
+      flex: 1;
+    }
+    .hotel-header {
+      background-color: #FFD700;
+      color: #333333;
+      padding: 30px 0;
+      text-align: center;
+    }
+    .hotel-info {
+      background-color: #333333;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #FFD700;
+    }
+    .btn-book {
+      background-color: #FFD700;
+      color: #333333;
+      border: none;
+    }
+    .btn-book:hover {
+      background-color: #e6c200;
+      color: #333333;
+    }
+    .section-title {
+      color: #FFD700;
+    }
+    .hotel-image {
+      border-radius: 10px;
+      max-height: 400px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .info-box {
+      background-color: aliceblue;
+      color: #333333;
+      padding: 15px;
+      border-radius: 8px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <header class="hotel-header">
+    <h1>{{hotels.HotelName}}</h1>
+    <p>{{hotels.Location}}</p>
+  </header>
+
+
+  <main class="container my-5">
+    <div class="row">
+      <div class="col-md-6">
+        <img src="/media/{{hotels.img}}" alt="Ảnh khách sạn" class="hotel-image">
+      </div>
+      <div class="col-md-6">
+        <div class="hotel-info">
+          <h2 class="section-title">Thông Tin Khách Sạn</h2>
+          <p><strong>Địa chỉ:</strong> {{hotels.Location}}</p>
+          <p><strong>Điện thoại:</strong> 0123 456 789</p>
+          <p><strong>Mô tả:</strong> Khách sạn 5 sao với hồ bơi, nhà hàng và phòng tập gym.</p>
+          <button class="btn btn-book mt-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+            Đặt Phòng Ngay
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="row my-5">
+      <div class="col-12">
+        <h2 class="section-title mb-4">Tiện Ích Nổi Bật</h2>
+        <div class="row g-4">
+          <div class="col-md-4 d-flex">
+            <div class="info-box text-center w-100">
+              <h5>Hồ Bơi</h5>
+              <p>Hồ bơi ngoài trời rộng lớn, miễn phí cho khách lưu trú.</p>
+            </div>
+          </div>
+          <div class="col-md-4 d-flex">
+            <div class="info-box text-center w-100">
+              <h5>Nhà Hàng</h5>
+              <p>Ẩm thực đa dạng, phục vụ cả món Á và Âu.</p>
+            </div>
+          </div>
+          <div class="col-md-4 d-flex">
+            <div class="info-box text-center w-100">
+              <h5>Phòng Gym</h5>
+              <p>Trang thiết bị hiện đại, mở cửa 24/7.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content" style="background-color: #333333; color: aliceblue;">
+        <div class="modal-header" style="border-bottom: 1px solid #FFD700;">
+          <h5 class="modal-title" id="bookingModalLabel" style="color: #FFD700;">Đặt Phòng</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: aliceblue;"></button>
+        </div>
+        <div class="modal-body">
+          <form method="POST" action="addKH/">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Họ và tên</label>
+              <input type="text" class="form-control" id="fullName" placeholder="Điền họ tên" name="fullName" required>
+            </div>
+          
+            <div class="mb-3">
+              <label for="email" class="form-label">Email:</label>
+              <input type="email" class="form-control" id="email" placeholder="Điền Email" name="Email" required>
+            </div>
+          
+            <div class="mb-3">
+              <label for="tenKhachSan" class="form-label">Tên khách sạn:</label>
+              <input type="text" class="form-control" id="tenKhachSan" name="tenKhachSan" readonly>
+            </div>
+          
+            <div class="mb-3">
+              <label for="giaPhong" class="form-label">Giá phòng:</label>
+              <input type="number" class="form-control" id="giaPhong" name="giaphong" readonly>
+            </div>
+          
+            <div class="mb-3">
+              <label for="soLuong" class="form-label">Số lượng phòng đặt:</label>
+              <input type="number" class="form-control" id="soLuong" name="sl" value="1" min="1" required>
+            </div>
+          
+            <div class="mb-3">
+              <label for="tongTien" class="form-label">Tổng giá:</label>
+              <input type="number" class="form-control" id="tongTien" name="tongTien" readonly>
+            </div>
+          
+            <button type="submit" class="btn btn-book w-100">Xác nhận đặt phòng</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="text-center py-4" style="background-color: #FFD700; color: #333333;">
+    &copy; 2025 Hotel Management. All rights reserved.
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+<script>
+ 
+  const tenKhachSan = "{{ hotels.HotelName|escapejs }}";
+  const giaPhong = {{ hotels.PricePer|default:0 }};
+  const tenKSInput = document.getElementById('tenKhachSan');
+  const giaPhongInput = document.getElementById('giaPhong');
+  const soLuongInput = document.getElementById('soLuong');
+  const tongTienInput = document.getElementById('tongTien');
+
+  
+  function capNhatTongTien() {
+    const soLuong = parseInt(soLuongInput.value) || 1;  
+    tongTienInput.value = giaPhong * soLuong;  
+  }
+
+  
+  document.getElementById('bookingModal').addEventListener('show.bs.modal', function () {
+    tenKSInput.value = tenKhachSan;  
+    giaPhongInput.value = giaPhong;  
+    soLuongInput.value = 1;  
+    capNhatTongTien();  
+  });
+
+
+  soLuongInput.addEventListener('input', function () {
+    if (this.value < 1) this.value = 1;  
+    capNhatTongTien();  
+  });
+</script>

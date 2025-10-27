@@ -1,0 +1,51 @@
+
+body {
+  margin: 0;
+  padding: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.image-container {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+
+.title{
+    position: absolute;
+    top: 3%;
+    left: 10%;
+    color: white;
+}
+
+hr {
+    border: 0;
+    height: 2px;            /* Độ dày của đường */
+    background-color: #e1efe4;  /* Màu đường (xanh lá cây) */
+    width: 100%;             /* Chiều rộng của đường ngang (50% chiều rộng của phần tử chứa nó) */
+    margin: 20px 0;         /* Khoảng cách trên và dưới đường ngang */
+  }
+
+  .cardcss{
+    height: 320px;
+    width: 220px;
+    background-color: rgb(79, 79, 79);
+    padding: 10px;
+    border-radius: 10px;
+    margin-left: 35px;
+    margin-top: 20px;
+}
+
+.button{
+  height: auto;
+  width: auto;
+  background-color: #FFD700;
+  color: aliceblue;
+  padding: 9px;
+  border-radius: 10px;
+}

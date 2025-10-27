@@ -1,0 +1,25 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+    <h1>Thông tin đặt phòng</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Hotel Name</th>
+                <th>Booking Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.UserName.id }}</td>
+                    <td>{{ booking.UserName.UserName }}</td>
+                    <td>{{ booking.HotelName.HotelName }}</td>
+                    <td>{{ booking.BookingCost }} VND</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
